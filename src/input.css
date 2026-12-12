@@ -333,3 +333,46 @@ img {
   .btn { display: none !important; }
   a { color: black !important; text-decoration: underline !important; }
 }
+
+/* --- Professional Map Card --- */
+.map-card {
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--line);
+  margin-top: 1.5rem;
+}
+.map-card iframe {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  display: block;
+  filter: grayscale(20%) contrast(110%); /* Makes the map look more premium */
+}
+.map-actions {
+  padding: 1rem;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+}
+.map-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: var(--grad);
+  box-shadow: 0 10px 20px -10px var(--violet);
+  transition: all 0.3s var(--ease);
+}
+.map-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px -10px var(--violet);
+}
