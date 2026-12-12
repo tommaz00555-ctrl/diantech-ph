@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F7F8FA"/>
+  <rect x="100" y="100" width="600" height="400" rx="20" fill="#E5E7EB"/>
+  <text x="400" y="300" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="24" font-weight="600" fill="#9CA3AF">diantech hero image</text>
+</svg>
