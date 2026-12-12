@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://diantech.vercel.app/sitemap.xml
+Sitemap: https://diantech-drab.vercel.app/sitemap.xml
