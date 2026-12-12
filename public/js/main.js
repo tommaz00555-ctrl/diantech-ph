@@ -151,28 +151,70 @@ function wireQuickView() {
   box.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); });
 }
 
+let currentlyPlayingVideo = null;
+
 function renderVideos() {
   const grid = $("#video-grid");
   if (!grid) return;
   
-  grid.innerHTML = VIDEOS.map((v, i) => `
-    <article class="video glass reveal delay-${i % 3}">
-      <div class="frame">
-        <iframe src="${v.embedUrl}" 
-                loading="lazy" 
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" 
-                allowfullscreen 
-                style="border:none; overflow:hidden; width:100%; height:100%; position:absolute; inset:0;"
-                scrolling="no" 
-                frameborder="0">
-        </iframe>
+  grid.innerHTML = VIDEOS.map((v) => `
+    <article class="video glass">
+      <div class="frame" id="frame-${v.id}">
+        <img src="${v.thumbnail}" alt="${v.title} preview" loading="lazy" onerror="this.remove()">
+        <button type="button" class="play" data-id="${v.id}" data-embed="${v.embedUrl}" aria-label="Play ${v.title}">
+          <span>▶</span>
+        </button>
+        <span class="source">${v.type === "instagram-reel" ? "Instagram Reel" : "Facebook Video"}</span>
       </div>
       <h3>${v.title}</h3>
       <p>${v.description}</p>
       <a href="${v.permalink}" target="_blank" rel="noopener">View original →</a>
-    </article>
-  `).join("");
-  observeReveals();
+    </article>`).join("");
+    
+  grid.addEventListener("click", (e) => {
+    const b = e.target.closest(".play");
+    if (!b || !b.dataset.embed) return;
+    
+    const videoId = b.dataset.id;
+    const embedUrl = b.dataset.embed;
+    const frame = document.getElementById(`frame-${videoId}`);
+    
+    // If clicking the currently playing video, do nothing (or pause if possible)
+    if (currentlyPlayingVideo === videoId) return;
+
+    // 1. Destroy previous video iframe (stops playback)
+    if (currentlyPlayingVideo) {
+      const prevFrame = document.getElementById(`frame-${currentlyPlayingVideo}`);
+      if (prevFrame) {
+        // Revert the previous frame back to the thumbnail + play button
+        const prevData = VIDEOS.find(v => v.id === currentlyPlayingVideo);
+        prevFrame.innerHTML = `
+          <img src="${prevData.thumbnail}" alt="${prevData.title} preview" loading="lazy" onerror="this.remove()">
+          <button type="button" class="play" data-id="${prevData.id}" data-embed="${prevData.embedUrl}" aria-label="Play ${prevData.title}">
+            <span>▶</span>
+          </button>
+          <span class="source">${prevData.type === "instagram-reel" ? "Instagram Reel" : "Facebook Video"}</span>
+        `;
+      }
+    }
+
+    // 2. Load the new video
+    const iframe = document.createElement("iframe");
+    iframe.src = embedUrl;
+    iframe.title = b.getAttribute("aria-label");
+    iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    iframe.style.position = "absolute";
+    iframe.style.inset = "0";
+    iframe.style.width = "100%";
+    iframe.style.height = "100%";
+    iframe.style.border = "0";
+    
+    frame.replaceChildren(iframe);
+    
+    // 3. Set the new active video
+    currentlyPlayingVideo = videoId;
+  });
 }
 
 function wireConfigLinks() {
