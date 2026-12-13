@@ -400,7 +400,35 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding-block:2.5rem;
   *,*::before,*::after{animation:none!important;transition:none!important}
   .waves,.promo-waves{display:none}
 }
-@media print{header,footer,.marquee,.aurora,#particles,#back-to-top,.dock,#loader{display:none!important}}
+@media print{header,footer,.marquee,.aurora,#particles,#back-to-top,.dock,#loader{display:none!important}}  /* --- Mobile Performance Optimizations --- */
+  @media (max-width: 700px) {
+    /* Stop the 3D rotations on cards for smoother scrolling */
+    .product, .rig, .card.spot {
+      transform: none !important;
+      perspective: none !important;
+    }
+    /* Remove the heavy shadow blur on mobile */
+    .product:hover, .card.spot:hover {
+      box-shadow: 0 10px 20px -10px rgba(0,0,0,0.1) !important;
+    }
+    /* Simplify the laptop glow */
+    .lid {
+      box-shadow: none !important;
+    }
+    /* Remove the floating marquee rotation */
+    .marquee {
+      rotate: 0deg !important;
+      scale: 1 !important;
+    }
+  }  @media (max-width: 700px) {
+    .keys i {
+      box-shadow: none !important;
+      animation: none !important;
+    }
+    .waves i, .promo-waves i {
+      display: none !important;
+    }
+  }
   </style>
 </head>
 <body>
@@ -408,7 +436,35 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding-block:2.5rem;
     <div class="tap-loader"><i></i><i></i><i></i><b></b></div>
     <span class="wordmark"><b>dian</b>tech</span>
   </div>
-  <noscript><style>#loader{display:none}</style></noscript>
+  <noscript><style>#loader{display:none}  /* --- Mobile Performance Optimizations --- */
+  @media (max-width: 700px) {
+    /* Stop the 3D rotations on cards for smoother scrolling */
+    .product, .rig, .card.spot {
+      transform: none !important;
+      perspective: none !important;
+    }
+    /* Remove the heavy shadow blur on mobile */
+    .product:hover, .card.spot:hover {
+      box-shadow: 0 10px 20px -10px rgba(0,0,0,0.1) !important;
+    }
+    /* Simplify the laptop glow */
+    .lid {
+      box-shadow: none !important;
+    }
+    /* Remove the floating marquee rotation */
+    .marquee {
+      rotate: 0deg !important;
+      scale: 1 !important;
+    }
+  }  @media (max-width: 700px) {
+    .keys i {
+      box-shadow: none !important;
+      animation: none !important;
+    }
+    .waves i, .promo-waves i {
+      display: none !important;
+    }
+  }</style></noscript>
   <script>
     setTimeout(function () { var l = document.getElementById("loader"); if (l) l.classList.add("done"); }, 3000);
   </script>
@@ -837,7 +893,7 @@ function renderVideos() {
   const grid = $("#video-grid");
   if (!grid) return;
   const poster = (v) => `
-    <img src="${v.thumbnail}" alt="${v.title} preview" loading="lazy" onerror="this.remove()">
+    <img src="${v.thumbnail}" loading="lazy" alt="${v.title} preview" loading="lazy" onerror="this.remove()">
     <button type="button" class="play" data-id="${v.id}" aria-label="Play ${v.title}"><span>▶</span></button>
     <span class="source">${v.type === "instagram-reel" ? "Instagram Reel" : "Facebook Video"}</span>`;
 
@@ -968,7 +1024,7 @@ function wireScroll() {
     items.forEach((li, i) => li.classList.toggle("on", p > 0 && p >= i / (items.length - 1) - 0.01));
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  addEventListener("scroll", queue, { passive: true });
+  let scrollTick = false; addEventListener("scroll", () => { if (!scrollTick) { scrollTick = true; requestAnimationFrame(() => { queue(); scrollTick = false; }); } }, { passive: true });
   addEventListener("resize", () => { queue(); movePill(); });
   document.fonts?.ready.then(movePill);
   top.addEventListener("click", () => scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }));
@@ -1074,7 +1130,11 @@ function wireEffects() {
 /* ---------- Hero particle network ---------- */
 function wireParticles() {
   const cv = $("#particles");
-  if (still || !cv) return;
+  // Disable particles on mobile screens to save CPU
+  if (still || !cv || innerWidth < 900) {
+    if (cv) cv.style.display = 'none';
+    return;
+  }
   const ctx = cv.getContext("2d");
   let w, h, dots = [], on = true, raf = 0, mouse = null;
   const size = () => {
