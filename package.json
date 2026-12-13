@@ -1,0 +1,16 @@
+{
+  "name": "diantech-ph",
+  "version": "1.0.0",
+  "description": "DianTech PH product showcase",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
