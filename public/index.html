@@ -267,35 +267,11 @@ body:has(dialog[open]){overflow:hidden}
 ::view-transition-group(*){animation-duration:.45s;animation-timing-function:var(--ease)}
 
 /* Videos */
-.videos{
-  position:relative;
-  display:flex;
-  gap:1.25rem;
-  overflow-x:auto;
-  padding-bottom:1rem;
-  scroll-snap-type:x mandatory; /* Forces snapping to 1 video at a time */
-  scroll-behavior:smooth;
-  scrollbar-width:none;
-  -ms-overflow-style:none;
-  cursor:grab;
-}
-.videos:active{cursor:grabbing;}
-.videos::-webkit-scrollbar{display:none;}
+.videos{position:relative;display:flex;gap:1.25rem;overflow-x:auto;padding-bottom:1rem;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;cursor:grab}
+.videos:active{cursor:grabbing}
+.videos::-webkit-scrollbar{display:none}
 
-.video{
-  flex:0 0 85%; /* Takes up 85% of the screen so you can see the next one peeking */
-  max-width: 380px; /* Stops it from getting too huge on desktop */
-  scroll-snap-align:center; /* Centers the video when snapping */
-  display:flex;
-  flex-direction:column;
-  gap:.5rem;
-  padding:.8rem;
-  border-radius:24px;
-  border:1px solid #ffffff1f;
-  background:#ffffff0d;
-  transition:translate .35s var(--ease),border-color .3s;
-  user-select:none; /* Prevents text highlighting while dragging */
-}
+.video{flex:0 0 min(340px,82%);scroll-snap-align:center;display:flex;flex-direction:column;gap:.5rem;padding:.8rem;border-radius:24px;border:1px solid #ffffff1f;background:#ffffff0d;transition:translate .35s var(--ease),border-color .3s;user-select:none}
 .video:hover{translate:0 -8px;border-color:#a78bfa}
 .frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:16px;background:linear-gradient(160deg,#1e1b4b,#4c1d95)}
 .frame img,.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
@@ -444,10 +420,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding-block:2.5rem;
     <nav class="wrap nav" aria-label="Main navigation">
       <a href="#home" aria-label="diantech home"><span class="wordmark"><b>dian</b>tech</span></a>
       <ul class="nav-list"><li><a href="#home" class="nav-link">Home</a></li><li><a href="#products" class="nav-link">Products</a></li><li><a href="#updates" class="nav-link">Updates</a></li><li><a href="#about" class="nav-link">About</a></li><li><a href="#how-to-order" class="nav-link">How to Order</a></li><li><a href="#contact" class="nav-link">Contact</a></li><li class="nav-pill" aria-hidden="true"></li></ul>
-      <a id="nav-inquire" href="#" class="btn nav-cta" target="_blank" rel="noopener" data-inquire target="_blank" rel="noopener">Inquire Now</a>
+      <a id="nav-inquire" href="#" class="btn nav-cta" target="_blank" rel="noopener" data-inquire>Inquire Now</a>
       <button id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i></i><i></i></button>
     </nav>
-    <div id="mobile-menu"><ul class="wrap"><li><a href="#home" class="nav-link">Home</a></li><li><a href="#products" class="nav-link">Products</a></li><li><a href="#updates" class="nav-link">Updates</a></li><li><a href="#about" class="nav-link">About</a></li><li><a href="#how-to-order" class="nav-link">How to Order</a></li><li><a href="#contact" class="nav-link">Contact</a></li><li><a id="mobile-inquire" href="#" class="btn" target="_blank" rel="noopener" data-inquire target="_blank" rel="noopener">Inquire Now</a></li></ul></div>
+    <div id="mobile-menu"><ul class="wrap"><li><a href="#home" class="nav-link">Home</a></li><li><a href="#products" class="nav-link">Products</a></li><li><a href="#updates" class="nav-link">Updates</a></li><li><a href="#about" class="nav-link">About</a></li><li><a href="#how-to-order" class="nav-link">How to Order</a></li><li><a href="#contact" class="nav-link">Contact</a></li><li><a id="mobile-inquire" href="#" class="btn" target="_blank" rel="noopener" data-inquire>Inquire Now</a></li></ul></div>
   </header>
 
   <main>
@@ -459,7 +435,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding-block:2.5rem;
         <p class="lead">Laptops and smart NFC cards, curated with honest specs and transparent prices. Inquire via Facebook or Instagram to confirm availability.</p>
         <div class="actions">
           <a href="#products" class="btn magnetic">Shop the showcase</a>
-          <a id="hero-inquire" href="#" class="btn ghost magnetic" target="_blank" rel="noopener" data-inquire target="_blank" rel="noopener">Inquire via Messenger</a>
+          <a id="hero-inquire" href="#" class="btn ghost magnetic" target="_blank" rel="noopener" data-inquire>Inquire via Messenger</a>
         </div>
         <p class="tagline">Innovation in a Modern World</p>
       </div>
@@ -543,7 +519,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding-block:2.5rem;
       <div class="promo" data-reveal>
         <div class="promo-waves" aria-hidden="true"><i></i><i></i><i></i></div>
         <div><h2>Looking for something specific?</h2><p>Tell us your budget and use-case. We will suggest the right build or gadget.</p></div>
-        <a id="promo-inquire" href="#" class="btn light magnetic" target="_blank" rel="noopener" data-inquire target="_blank" rel="noopener">Message us</a>
+        <a id="promo-inquire" href="#" class="btn light magnetic" target="_blank" rel="noopener" data-inquire>Message us</a>
       </div>
       <ul class="cards three contact">
         <li class="card spot" data-reveal style="--d:0"><b>Facebook</b><a id="contact-fb" href="#" target="_blank" rel="noopener"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>facebook.com/diantechph</span></a></li>
@@ -574,7 +550,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding-block:2.5rem;
 
   <div class="dock" id="dock">
     <a href="#products" class="btn ghost">Browse products</a>
-    <a id="dock-inquire" href="#" class="btn" target="_blank" rel="noopener" data-inquire target="_blank" rel="noopener">Message us</a>
+    <a id="dock-inquire" href="#" class="btn" target="_blank" rel="noopener" data-inquire>Message us</a>
   </div>
   <button id="back-to-top" type="button" aria-label="Back to top">↑</button>
   <div id="toast" role="status" aria-live="polite"></div>
@@ -613,16 +589,8 @@ const PRODUCTS = [
 const VIDEOS = [
   { id: "fb-reel-vibo", type: "facebook-video", title: "Raid at VIBO PLACE Escario, Cebu City", description: "Get a smart calling card that's truly yours! Watch our latest promo drop.", thumbnail: "/assets/images/videos/reel-thumb.jpg", permalink: "https://www.facebook.com/reel/3006480706380489", embedUrl: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F3006480706380489&show_text=false&width=500&height=600" },
   { id: "fb-reel-lenovo", type: "facebook-video", title: "Lenovo ThinkPad Yoga 11e (8th Gen)", description: "Get this for ₱7999 🔥. Good for students, teachers, kids, and games.", thumbnail: "/assets/images/videos/reel-lenovo.jpg", permalink: "https://www.facebook.com/reel/1521496042317103", embedUrl: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1521496042317103&show_text=false&width=500&height=600" },
-  { id: "ig-reel", type: "instagram-reel", title: "Follow us on Instagram", description: "Check out our latest reel and updates on IG.", thumbnail: "/assets/images/videos/ig-reel.jpg", permalink: "https://www.instagram.com/reel/DfEzEu3CZMf/", embedUrl: "https://www.instagram.com/reel/DfEzEu3CZMf/embed/" }  ,
-  {
-    id: "fb-reel-hidden-gem",
-    type: "facebook-video",
-    title: "HIDDEN GEM: A Must Buy for You and Your Business",
-    description: "Not gatekeeping this item! This helps a lot when you are growing your social media.",
-    thumbnail: "/assets/images/videos/reel-hidden-gem.jpg",
-    permalink: "https://www.facebook.com/reel/1052434827768632",
-    embedUrl: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1052434827768632&show_text=false&width=500&height=600"
-  }
+  { id: "ig-reel", type: "instagram-reel", title: "Follow us on Instagram", description: "Check out our latest reel and updates on IG.", thumbnail: "/assets/images/videos/ig-reel.jpg", permalink: "https://www.instagram.com/reel/DfEzEu3CZMf/", embedUrl: "https://www.instagram.com/reel/DfEzEu3CZMf/embed/" },
+  { id: "fb-reel-hidden-gem", type: "facebook-video", title: "HIDDEN GEM: A Must Buy for You and Your Business", description: "Not gatekeeping this item! This helps a lot when you are growing your social media.", thumbnail: "/assets/images/videos/reel-hidden-gem.jpg", permalink: "https://www.facebook.com/reel/1052434827768632", embedUrl: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1052434827768632&show_text=false&width=500&height=600" }
 ];
 
 
@@ -638,7 +606,6 @@ const getProduct = (id) => PRODUCTS.find((p) => p.id === id);
 const inquiryText = (p) => p ? `Hi! I would like to inquire about ${p.name} (${p.model}). Is it available?` : "Hi! I would like to inquire about your products.";
 const inquiryUrl = (p) => {
   const { social } = CONFIG;
-  // Use the direct m.me link for Facebook, which works on both PC and Mobile
   const base = social.defaultInquiryChannel === "instagram" ? social.instagram.inquiryBase : social.facebook.inquiryBase;
   const text = encodeURIComponent(inquiryText(p));
   return `${base}?text=${text}`;
@@ -651,7 +618,7 @@ const ART = {
 };
 const media = (p) => `<div class="media"><svg viewBox="0 0 120 96" aria-hidden="true">${ART[p.category] ?? ART.laptops}</svg><img src="${p.image}" alt="${p.alt.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.remove()"></div>`;
 const chips = (list) => `<ul class="specs">${list.map((s) => `<li>${s}</li>`).join("")}</ul>`;
-const inquireBtn = (p) => `<a class="btn" href="${inquiryUrl(p)}" target="_blank" rel="noopener" data-inquire="${p.id}" target="_blank" rel="noopener">Inquire Now</a>`;
+const inquireBtn = (p) => `<a class="btn" href="${inquiryUrl(p)}" target="_blank" rel="noopener" data-inquire="${p.id}">Inquire Now</a>`;
 
 /* ---------- Reveal on scroll ---------- */
 const revealer = new IntersectionObserver((entries) => {
@@ -897,7 +864,7 @@ function renderVideos() {
     $(`#frame-${v.id}`).replaceChildren(iframe);
     playing = v;
   });
-  
+
   // --- Mouse Drag to Scroll Logic ---
   let isDown = false, startX, scrollLeft;
   grid.addEventListener("mousedown", (e) => {
@@ -918,10 +885,9 @@ function renderVideos() {
     if (!isDown) return;
     e.preventDefault();
     const x = e.pageX - grid.offsetLeft;
-    const walk = (x - startX) * 2; // Scroll-fast
+    const walk = (x - startX) * 2; 
     grid.scrollLeft = scrollLeft - walk;
   });
-
 }
 
 /* ---------- Links from config ---------- */
@@ -945,7 +911,7 @@ function wireInquiryCopy() {
   const toast = $("#toast");
   let timer;
   document.addEventListener("click", (e) => {
-    const a = e.target.closest("[data-inquire target="_blank" rel="noopener"]");
+    const a = e.target.closest("[data-inquire]");
     if (!a || !navigator.clipboard) return;
     navigator.clipboard.writeText(inquiryText(getProduct(a.dataset.inquire))).then(() => {
       ($("#quick-view").open ? $("#quick-view") : document.body).append(toast);
